@@ -23,7 +23,7 @@ import time
 
 sys.dont_write_bytecode = True
 NATIVE_GEOIP_STATUS_SHA256 = 'de1fb7c39ec9b67859d4346e90c90a8fb440d32ea16dcb1437c1024fd8bfa34a'
-REQUIRED_DESK_VERSION = '1.1.4'
+REQUIRED_DESK_VERSION = '1.2.0'
 NATIVE_ENGINE_SHA256 = '38f930292ddee65d2d86e4e2e65e9759c3b1b06f1e3b90ee7caefbd1bc07f45c'
 NATIVE_OWNERSHIP_HOOK_SHA256 = '2896ff9fff56e2b0451d59f80cd613c9b7d71fee3a63b00d3af60c41bcc90b22'
 OWNERSHIP_STUB = b'''# Mytel supported native ownership hook. No action when sourced.

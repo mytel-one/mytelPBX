@@ -32,8 +32,8 @@ are preserved verbatim.
 
 ## Separately installed operator workspace
 
-- **MytelDesk 1.1.4**, a GPLv3 derivative of OpDesk, is installed as an independent
-  service from its checksum-pinned [public release](https://github.com/DashSaman/MytelDesk/releases/tag/v1.1.4).
+- **MytelDesk 1.2.0**, a GPLv3 derivative of OpDesk, is installed as an independent
+  service from its checksum-pinned [public release](https://github.com/DashSaman/MytelDesk/releases/tag/v1.2.0).
   That release includes its complete corresponding source and dependency notices.
 - Its CPU VAD component retains the Silero model's MIT notice and the notices of
   the locked NumPy, ONNXRuntime, WebRTC VAD and other Python wheels. The model and
