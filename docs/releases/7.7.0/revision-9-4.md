@@ -20,5 +20,5 @@ The online entry point uses the [revision 9.4 release](https://github.com/mytel-
 ## Not verified in this revision
 
 - The fresh online install of this revision was not re-run on a lab host. The Desk archive and installer were exercised on the existing host named above, and the add-on's suite covers the pin, the upgrade sources and the bundle handling.
-- The Desk was run live on Asterisk 20.12.0 only. Its installer accepts Asterisk 16, 18, 20 and 22 on Rocky Linux 8 and 9 and covers them by tests; the other versions have not been run live in this revision.
+- The Desk was run live on Asterisk 20.12.0 before this revision was published. After publication the released Desk archive was installed from the public address on fresh Issabel 5 lab machines with Asterisk 18.23.1 and 20.12.0 and passed the call tests there; the Desk's release record of 1.2.2 has the evidence. Asterisk 16 and 22 are covered by the installer's automated tests only.
 - The offline image and the offline media were not rebuilt. They still carry MytelDesk 1.1.4 with the revision 9.2 bundle they were built with; combining the revision 9.4 bundle with that media is refused by the Desk pin check, as designed.
