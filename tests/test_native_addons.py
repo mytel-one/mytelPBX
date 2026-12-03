@@ -205,7 +205,7 @@ class NativeCredentialsTests(unittest.TestCase):
 class NativeIdentityTests(unittest.TestCase):
     def test_product_desk_requirement_matches_the_reviewed_candidate_pin(self):
         pin = json.loads((ROOT / 'installer/myteldesk-release.json').read_text())
-        self.assertEqual(pin['version'], '1.2.2')
+        self.assertEqual(pin['version'], '1.3.0')
         self.assertEqual(ADDONS.REQUIRED_DESK_VERSION, pin['version'])
 
     def test_only20_is_accepted_against_actual_running_output(self):

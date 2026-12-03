@@ -14,8 +14,9 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.2.2'
-TREE = '164745b8257407da0c859a3b6aa5f489ca824a8c'
+VERSION = '1.3.0'
+TREE = '1fccc8f53a70f6d933952c5f2369075807100ae0'
+TREE_122 = '164745b8257407da0c859a3b6aa5f489ca824a8c'
 TREE_121 = '1f045b872002d89e536d15e9d49a3f9696a70441'
 TREE_120 = '48507adfc7d9c224306198ad66ba021663c1891f'
 TREE_114 = '181c7ccb767215cfa31e50ef56d7167fb8f05144'
@@ -109,7 +110,10 @@ class RealDeskReleaseWorkflow(unittest.TestCase):
     def test_ready_published_121_may_upgrade_and_keep_operator_data(self):
         self.assert_ready_workflow('1.2.1', TREE_121)
 
-    def test_ready_reviewed_122_delegates_same_release_and_doctor(self):
+    def test_ready_published_122_may_upgrade_and_keep_operator_data(self):
+        self.assert_ready_workflow('1.2.2', TREE_122)
+
+    def test_ready_reviewed_130_delegates_same_release_and_doctor(self):
         self.assert_ready_workflow(VERSION, TREE)
 
     def test_unknown_110_newer_or_equal_wrong_tree_cannot_adopt_files(self):
@@ -134,13 +138,13 @@ class RealDeskReleaseWorkflow(unittest.TestCase):
 
     def test_reviewed_archive_and_git_commit_are_bound_to_the_release(self):
         self.assertEqual(self.pin['version'], VERSION)
-        self.assertEqual(self.pin['archive'], 'myteldesk-1.2.2.tar.gz')
-        self.assertEqual(self.pin['sha256'], 'd7ff8d72f39f58a03d76e18918dab56da11741b50b366d698c004ac834c7ec2d')
-        self.assertEqual(self.pin['source_commit'], 'a15f841cdf9a608e8a92e5ca0d7d722beedd1de4')
+        self.assertEqual(self.pin['archive'], 'myteldesk-1.3.0.tar.gz')
+        self.assertEqual(self.pin['sha256'], 'eea8a4e579e307eff955a5c6dd46ff60430130c44c629d4642b8e9bacd3aa0f2')
+        self.assertEqual(self.pin['source_commit'], 'aa8ca595eef5b615a210b917fea6a636aac83a9a')
         self.assertEqual(self.pin['source_tree'], TREE)
         # Every earlier published Desk release stays an allowed upgrade source.
         self.assertEqual([item['version'] for item in self.pin['upgrades_from']],
-                         ['1.0.0', '1.1.0', '1.1.1', '1.1.2', '1.1.3', '1.1.4', '1.2.0', '1.2.1'])
+                         ['1.0.0', '1.1.0', '1.1.1', '1.1.2', '1.1.3', '1.1.4', '1.2.0', '1.2.1', '1.2.2'])
 
 
 if __name__ == '__main__': unittest.main()

@@ -6,8 +6,14 @@
 
 نسخهٔ **۷٫۷٫۰ بازبینی ۹** بسته‌های مرکز تماس، وابستگی‌های Rocky و محیط MytelDesk را از ریلیز همین مخزن می‌گیرد و روی
 **Rocky Linux 8.10 Minimal تازه، x86_64** نصب می‌شود. پس از تکمیل
-راه‌اندازی بومی مرکز تلفن و رمزها، لایهٔ MytelPBX و **MytelDesk 1.2.2**
+راه‌اندازی بومی مرکز تلفن و رمزها، لایهٔ MytelPBX و **MytelDesk 1.3.0**
 با بستهٔ قفل‌شده و محیط VAD روی CPU نصب می‌شوند.
+
+در MytelDesk 1.3.0 هر داخلی با گذرواژهٔ خودِ داخلی وارد می‌شود؛ برای داخلی‌های رابط
+قدیمی سیپ (chan_sip) یک «نقطهٔ همراه» ساخته می‌شود تا تماس مرورگر به آن‌ها برسد؛ نصاب
+کانال وب‌سوکت سیپ را در جایی که chan_sip آن را گرفته بود به PJSIP می‌سپارد و از
+آستریسک می‌خواهد وقتی تماسی برقرار نیست یک بار دوباره راه‌اندازی شود؛ و نقطه‌های
+پایانی که میز کار می‌نویسد کدک پهن‌باند را اول پیشنهاد می‌دهند.
 
 بازبینی ۳ ثبت جزئیات قطع تماس در CEL و پیام پاک‌سازی پنل را اصلاح می‌کند.
 در دو تماس داخلی آزمایشگاهی، میز کار قطع‌کنندهٔ تماس را هم برای تماس‌گیرنده
@@ -16,14 +22,14 @@
 
 ## نصب آنلاین با یک خط
 
-برای نسخهٔ `v7.7.0-r9.4`، در ترمینال تعاملی سرور تازه و با دسترسی
+برای نسخهٔ `v7.7.0-r9.5`، در ترمینال تعاملی سرور تازه و با دسترسی
 root اجرا کنید. فایل ابتدا دریافت و سپس با Bash اجرا می‌شود؛ ترمینال برای
 پنجره‌های بومی در دسترس می‌ماند:
 
 </div>
 
 ```bash
-curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.4/install-mytellpbx.sh && bash install-mytellpbx.sh
+curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.5/install-mytellpbx.sh && bash install-mytellpbx.sh
 ```
 
 <div dir="rtl">
@@ -86,12 +92,16 @@ The online installer downloads the signed PBX packages from this GitHub release 
 8.10 Minimal x86_64**. Its English terminal prompts once for each password and
 confirmation, then asks which driver should use the primary SIP port. PJSIP is
 the default. It reports package progress as it installs **Asterisk 20** and the
-Community Realtime Block List. Mytel branding and checksum-pinned **MytelDesk 1.2.2** with CPU VAD follow
+Community Realtime Block List. Mytel branding and checksum-pinned **MytelDesk 1.3.0** with CPU VAD follow
 successful native initialization. A bounded 300-second readiness gate waits for
 the Asterisk 20 CLI and MariaDB/httpd/Asterisk services; a wrong version or timeout
 stops the add-on. The web panel opens in Persian and has no language selector.
 The online flow reboots
 automatically after native cleanup and the final Desk doctor check succeed.
+MytelDesk 1.3.0 lets every extension sign in with its own SIP password, gives extensions on
+chan_sip their browser calls through a companion endpoint, hands the SIP WebSocket to PJSIP where
+chan_sip had it and then asks Asterisk to restart once no call is up, and offers wideband codecs
+first on the endpoints it writes.
 
 The one-line command above downloads the script to a file before running Bash,
 preserving the interactive terminal. Revision 3 records CEL hangup details and
