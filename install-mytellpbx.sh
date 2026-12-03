@@ -10,9 +10,9 @@ set -o pipefail
 MYTELLPBX_VERSION="7.7.0"
 MYTELLPBX_BUNDLE="mytelpbx-bundle-7.7.0.tgz"
 # Immutable payload pin from the reviewed clean-source bundle assembly.
-MYTELLPBX_BUNDLE_SHA256="3d496dd98a498f3153da25248eb2669c1a25193d3c4b6141b536cb295bad5b1d"
+MYTELLPBX_BUNDLE_SHA256="118f0b4f655599d32520cb56be6179d15b8255e33831a68d5222c468cabb1d40"
 MYTELLPBX_GITHUB="https://github.com/mytel-one/mytelPBX"
-MYTELLPBX_RELEASE_TAG="v7.7.0-r9.3"
+MYTELLPBX_RELEASE_TAG="v7.7.0-r9.4"
 MYTELLPBX_BUNDLE_URL="${MYTELL_BUNDLE_URL:-${MYTELLPBX_GITHUB}/releases/download/${MYTELLPBX_RELEASE_TAG}/${MYTELLPBX_BUNDLE}}"
 
 die() { printf '\nMytelPBX: %s\n' "$*" >&2; exit 1; }
