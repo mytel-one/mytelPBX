@@ -27,7 +27,7 @@ def helper():
 
 
 def pin(sha='a' * 64):
-    return {'schema': 1, 'repository': 'DashSaman/MytelDesk', 'version': '1.1.0',
+    return {'schema': 1, 'repository': 'mytel-one/MytelDesk', 'version': '1.1.0',
             'archive': 'myteldesk-1.1.0.tar.gz', 'sha256': sha,
             'source_commit': 'a' * 40, 'source_tree': 'b' * 40}
 

@@ -39,7 +39,7 @@ def digest(path):
 def validate_pin(value):
     if not isinstance(value, dict) or type(value.get('schema')) is not int or value['schema'] != 1:
         raise ValueError('Unsupported MytelDesk release pin')
-    if value.get('repository') != 'DashSaman/MytelDesk': raise ValueError('Unexpected MytelDesk repository')
+    if value.get('repository') != 'mytel-one/MytelDesk': raise ValueError('Unexpected MytelDesk repository')
     version = value.get('version', '')
     if not isinstance(version, str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version):
         raise ValueError('Invalid MytelDesk version')

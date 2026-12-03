@@ -1,10 +1,11 @@
 # MytelPBX 7.7.0 revision 9 installation
 
-Revision 9 uses tag `v7.7.0-r9.3`. The online installer runs in English and sets the
-web panel to Persian from the first sign-in, and installs **MytelDesk 1.2.0** (the browser
+Revision 9 uses tag `v7.7.0-r9.4`. The online installer runs in English and sets the
+web panel to Persian from the first sign-in, and installs **MytelDesk 1.2.2** (the browser
 phone that works without manual provisioning). The
 [revision 3 record](releases/7.7.0/revision-3.md) covers the earlier release; the
-[revision 9.3 record](releases/7.7.0/revision-9-3.md) covers the Desk change.
+[revision 9.3 record](releases/7.7.0/revision-9-3.md) and the
+[revision 9.4 record](releases/7.7.0/revision-9-4.md) cover the Desk changes.
 
 ## Online installation
 
@@ -12,7 +13,7 @@ Use a **fresh Rocky Linux 8.10 Minimal x86_64 server**, root access, an interact
 console or SSH terminal, and working Internet access. To install the published revision, run:
 
 ```bash
-curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.3/install-mytellpbx.sh && bash install-mytellpbx.sh
+curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.4/install-mytellpbx.sh && bash install-mytellpbx.sh
 ```
 
 The script is downloaded to a file before Bash starts, so setup retains
@@ -78,7 +79,7 @@ guard.
 MytelDesk is at `/MytellDesk/`. Choose **Panel account** to use an authorized native
 panel account. The separate Desk administrator record is described above.
 
-The add-on delegates to the pinned **MytelDesk 1.2.0** installer. The exact archive
+The add-on delegates to the pinned **MytelDesk 1.2.2** installer. The exact archive
 hash and source identifiers are in [myteldesk-release.json](../installer/myteldesk-release.json).
 Its dedicated runtime and CPU VAD dependencies are verified by the Desk installer
 and `myteldesk doctor`; a service/model check does not establish SIP registration,

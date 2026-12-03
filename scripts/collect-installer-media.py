@@ -128,7 +128,7 @@ def inputs(bootstrap, bundle, desk, kernel):
     if digest(bundle) != expected: raise ValueError('Bundle differs from bootstrap checksum')
     prefix = 'mytelpbx-bundle-' + version + '/'
     pin = json.loads(archive_member(bundle, prefix + 'installer/myteldesk-release.json').decode('utf-8'))
-    if (pin.get('repository') != 'DashSaman/MytelDesk' or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', str(pin.get('version')))
+    if (pin.get('repository') != 'mytel-one/MytelDesk' or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', str(pin.get('version')))
             or not re.fullmatch(r'[0-9a-f]{64}', str(pin.get('sha256'))) or digest(desk) != pin['sha256']):
         raise ValueError('Desk archive differs from the bundled release pin')
     desk_prefix = 'myteldesk-' + pin['version'] + '/'

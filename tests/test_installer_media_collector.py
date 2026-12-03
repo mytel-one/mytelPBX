@@ -231,7 +231,7 @@ class CollectorTests(unittest.TestCase):
         vad=dict(python_version='3.11',architecture='x86_64',packages=[dict(name=n) for n in self.c.WHEELS])
         archive(desk,{'myteldesk-1.1.2/installer/runtime.json':json.dumps(dict(version='v24.22.3',sha256='a'*64)).encode(),
                       'myteldesk-1.1.2/backend/vad/runtime.json':json.dumps(vad).encode()})
-        pin=dict(repository='DashSaman/MytelDesk',version='1.1.2',sha256=self.c.digest(desk))
+        pin=dict(repository='mytel-one/MytelDesk',version='1.1.2',sha256=self.c.digest(desk))
         archive(bundle,{'mytelpbx-bundle-7.6.2/installer/myteldesk-release.json':json.dumps(pin).encode(),
                         'mytelpbx-bundle-7.6.2/installer/packages/rocky8-stage1.txt':b'httpd\nasterisk20\n',
                         'mytelpbx-bundle-7.6.2/installer/packages/rocky8-stage2-asterisk20.txt':b'issabel\n'})

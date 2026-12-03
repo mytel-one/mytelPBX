@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "repository": "DashSaman/MytelDesk",
-  "version": "1.2.0",
-  "archive": "myteldesk-1.2.0.tar.gz",
-  "sha256": "84e3b04b1031c45b878b2ee2452309c9013d9c7a4d254a51e55145a53d8d4397",
-  "source_commit": "84a164f6ba33b8d9b1a16ee91717c3ad68fb4619",
-  "source_tree": "48507adfc7d9c224306198ad66ba021663c1891f",
+  "repository": "mytel-one/MytelDesk",
+  "version": "1.2.2",
+  "archive": "myteldesk-1.2.2.tar.gz",
+  "sha256": "d7ff8d72f39f58a03d76e18918dab56da11741b50b366d698c004ac834c7ec2d",
+  "source_commit": "a15f841cdf9a608e8a92e5ca0d7d722beedd1de4",
+  "source_tree": "164745b8257407da0c859a3b6aa5f489ca824a8c",
   "upgrades_from": [
     {
       "version": "1.0.0",
@@ -30,6 +30,14 @@
     {
       "version": "1.1.4",
       "source_tree": "181c7ccb767215cfa31e50ef56d7167fb8f05144"
+    },
+    {
+      "version": "1.2.0",
+      "source_tree": "48507adfc7d9c224306198ad66ba021663c1891f"
+    },
+    {
+      "version": "1.2.1",
+      "source_tree": "1f045b872002d89e536d15e9d49a3f9696a70441"
     }
   ]
 }
