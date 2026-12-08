@@ -1,12 +1,13 @@
 # MytelPBX 7.7.0 revision 9 installation
 
-Revision 9 uses tag `v7.7.0-r9.5`. The online installer runs in English and sets the
+Revision 9 uses tag `v7.7.0-r9.6`. The online installer runs in English and sets the
 web panel to Persian from the first sign-in, and installs **MytelDesk 1.3.0** (the browser
 phone that works without manual provisioning). The
 [revision 3 record](releases/7.7.0/revision-3.md) covers the earlier release; the
 [revision 9.3 record](releases/7.7.0/revision-9-3.md), the
 [revision 9.4 record](releases/7.7.0/revision-9-4.md) and the
-[revision 9.5 record](releases/7.7.0/revision-9-5.md) cover the Desk changes.
+[revision 9.5 record](releases/7.7.0/revision-9-5.md) cover the Desk changes; the
+[revision 9.6 record](releases/7.7.0/revision-9-6.md) covers the online installation fix.
 MytelDesk 1.3.0 lets every extension sign in with its own SIP password, gives extensions on
 chan_sip their browser calls through a companion endpoint, hands the SIP WebSocket to PJSIP where
 chan_sip had it and then asks Asterisk to restart once no call is up, and offers wideband codecs
@@ -18,7 +19,7 @@ Use a **fresh Rocky Linux 8.10 Minimal x86_64 server**, root access, an interact
 console or SSH terminal, and working Internet access. To install the published revision, run:
 
 ```bash
-curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.5/install-mytellpbx.sh && bash install-mytellpbx.sh
+curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.6/install-mytellpbx.sh && bash install-mytellpbx.sh
 ```
 
 The script is downloaded to a file before Bash starts, so setup retains

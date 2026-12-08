@@ -208,6 +208,22 @@ class NativeIdentityTests(unittest.TestCase):
         self.assertEqual(pin['version'], '1.3.0')
         self.assertEqual(ADDONS.REQUIRED_DESK_VERSION, pin['version'])
 
+    def test_hosted_media_is_the_online_workspace_and_never_the_iso_depot(self):
+        media = object()
+        with mock.patch.dict(os.environ):
+            os.environ.pop('MYTEL_NATIVE_REPO_DIR', None)
+            self.assertFalse(ADDONS.is_hosted_media(media)); self.assertFalse(ADDONS.is_hosted_media(None))
+            os.environ['MYTEL_NATIVE_REPO_DIR'] = '/workspace/planned-repos.X'
+            self.assertTrue(ADDONS.is_hosted_media(media)); self.assertFalse(ADDONS.is_hosted_media(None))
+
+    def test_only_hosted_media_lets_the_desk_fetch_its_pinned_release(self):
+        desk, media, bundle = mock.Mock(), object(), Path('/workspace/payload/mytelpbx-bundle-7.7.0')
+        ADDONS.install_desk(desk, 'pin', 'cache', None, bundle, media, False)
+        ADDONS.install_desk(desk, 'pin', 'cache', None, bundle, media, True)
+        launcher = {'launcher_source': bundle / 'modules/mytellpbxopdesk'}
+        self.assertEqual(desk.install.call_args_list, [mock.call('pin', 'cache', None, media=media, allow_download=False, **launcher),
+                                                       mock.call('pin', 'cache', None, media=media, allow_download=True, **launcher)])
+
     def test_only20_is_accepted_against_actual_running_output(self):
         for major in ('20',):
             self.assertEqual(ADDONS.asterisk_major('Asterisk ' + major + '.30.1 built by vendor', major), major)

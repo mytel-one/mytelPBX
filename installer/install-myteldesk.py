@@ -413,7 +413,7 @@ def install_launcher(source, web_root, expected_uid=0):
 
 def install(pin, cache, public_url=None, run=run_command, fetch=download,
             legacy_paths=LEGACY_PATHS, standalone_state=STANDALONE_STATE, launcher_source=None,
-            web_root=Path('/var/www/html'), media=None):
+            web_root=Path('/var/www/html'), media=None, allow_download=False):
     pin = validate_pin(pin); public_url = validate_public_url(public_url)
     cache = Path(cache)
     validate_existing_state(standalone_state, pin, cache / 'attempt.json')
@@ -422,9 +422,13 @@ def install(pin, cache, public_url=None, run=run_command, fetch=download,
     secure_directory(cache)
     if media is not None:
         media.asset('desk')  # Revalidate even when the private release cache exists.
-        if media.manifest['files'][media.manifest['desk']]['sha256'] != pin['sha256']:
+        if media.manifest['files'][media.manifest['desk']]['sha256'] == pin['sha256']:
+            fetch = lambda url, destination: media.copy('desk', destination, pin['sha256'])
+        # Sealed ISO media must carry the pinned Desk itself. The verified media of
+        # an online installation may still hold the Desk of an earlier revision:
+        # the pinned release archive is then fetched and checked by the same SHA256.
+        elif not allow_download:
             raise ValueError('Offline Desk archive differs from the pinned product release')
-        fetch = lambda url, destination: media.copy('desk', destination, pin['sha256'])
     print('MytelDesk ' + pin['version'] + ': verifying the pinned release and automatic CPU voice analysis.', flush=True)
     bundle = obtain_bundle(pin, cache, fetch)
     secure_bundle(bundle)

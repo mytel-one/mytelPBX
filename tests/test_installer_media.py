@@ -7,6 +7,7 @@ import os
 import contextlib
 import io
 import sys
+import tarfile
 from pathlib import Path
 import tempfile
 import unittest
@@ -129,6 +130,49 @@ class MediaTests(unittest.TestCase):
             except TypeError as error: self.fail('Offline Desk workflow absent: ' + str(error))
         self.assertIn('--offline-media', calls[0]); self.assertIn(str(self.root), calls[0])
         self.assertIn(media.manifest_sha256, calls[0])
+
+    def stale_media(self):
+        """Verified media that still carries the Desk archive of an earlier revision."""
+        def module(name, source):
+            spec = importlib.util.spec_from_file_location(name, str(ROOT / source))
+            value = importlib.util.module_from_spec(spec); spec.loader.exec_module(value); return value
+        helpers = module('desk_stale_helpers', 'tests/test_installer_desk.py'); desk = helpers.helper()
+        older = self.root / self.data['desk']; revision = tarfile.TarInfo('myteldesk-1.1.0/REVISION'); revision.size = 1
+        stale = helpers.make_archive(older, revision)
+        release = Path(self.temp.name) / 'pinned.tgz'; pinned = helpers.make_archive(release)
+        self.assertNotEqual(pinned['sha256'], stale['sha256'])
+        self.manifest['files'][self.data['desk']] = dict(sha256=stale['sha256'], bytes=older.stat().st_size)
+        return desk, helpers, self.load(), pinned, release
+
+    def test_media_with_an_older_desk_is_refused_unless_online_setup_may_fetch_the_pinned_release(self):
+        desk, helpers, media, pinned, release = self.stale_media()
+        cache = Path(self.temp.name) / 'cache'; state = Path(self.temp.name) / 'state.json'; calls = []
+        def fetch(url, destination): calls.append(url); destination.write_bytes(release.read_bytes())
+        with mock.patch.object(desk, 'secure_bundle'), \
+             mock.patch.object(desk, 'secure_directory', side_effect=lambda path: path.mkdir(parents=True, exist_ok=True)):
+            # Sealed media stops before any download or command.
+            with self.assertRaisesRegex(ValueError, 'differs from the pinned product release'):
+                desk.install(pinned, cache, run=helpers.ready_runner(state, pinned, calls), fetch=fetch,
+                             legacy_paths=[], standalone_state=state, media=media)
+            self.assertEqual(calls, [])
+            # Online setup takes the archive of the pinned Desk release instead.
+            desk.install(pinned, cache, run=helpers.ready_runner(state, pinned, calls), fetch=fetch,
+                         legacy_paths=[], standalone_state=state, media=media, allow_download=True)
+        self.assertEqual(calls[0], 'https://github.com/mytel-one/MytelDesk/releases/download/v1.1.0/myteldesk-1.1.0.tar.gz')
+        self.assertIn('--offline-media', calls[1]); self.assertIn(media.manifest_sha256, calls[1])
+        self.assertEqual(calls[2], ['/usr/local/sbin/myteldesk', 'doctor'])
+
+    def test_online_setup_download_stays_bound_to_the_pinned_sha256(self):
+        desk, helpers, media, pinned, release = self.stale_media()
+        cache = Path(self.temp.name) / 'cache'; calls = []
+        with mock.patch.object(desk, 'secure_bundle'), \
+             mock.patch.object(desk, 'secure_directory', side_effect=lambda path: path.mkdir(parents=True, exist_ok=True)):
+            with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+                desk.install(pinned, cache, run=lambda argv: calls.append(argv),
+                             fetch=lambda url, destination: destination.write_bytes(b'another archive'),
+                             legacy_paths=[], standalone_state=Path(self.temp.name) / 'state.json',
+                             media=media, allow_download=True)
+        self.assertEqual(calls, []); self.assertEqual(list(cache.iterdir()), [])
 
     def test_geoip_uses_pinned_local_source_without_a_downloader(self):
         spec = importlib.util.spec_from_file_location('offline_geoip_fixture', str(ROOT / 'installer/geoip-update.py'))

@@ -156,6 +156,18 @@ mytel_run_dnf "$kind" timeout --kill-after=5 300 "$@" || exit $?
         raise ValueError('Package installation from ' + source + ' stopped. Details: ' + str(diagnostics)) from None
 
 
+def is_hosted_media(media):
+    """Online setup verifies its dependencies in a private workspace; the ISO plays a sealed depot."""
+    return media is not None and bool(os.environ.get('MYTEL_NATIVE_REPO_DIR'))
+
+
+def install_desk(desk, pin, cache, public_url, bundle, media, hosted):
+    # The verified online media may predate the pinned Desk release; its archive
+    # then comes from the pinned Desk release. The sealed ISO media never downloads.
+    desk.install(pin, cache, public_url, launcher_source=bundle / 'modules/mytellpbxopdesk', media=media,
+                 allow_download=hosted)
+
+
 def wait_native_ready(requested=None):
     """Allow the native asynchronous restart to settle, without modifying it."""
     if requested is not None and str(requested) != '20':
@@ -681,7 +693,7 @@ def install_ownership_hook(bundle, backup, root=Path('/')):
 def install(bundle, backup_root, requested=None, media=None, public_url=None, check=False):
     root = Path('/')
     offline = media is not None
-    hosted_media = offline and bool(os.environ.get('MYTEL_NATIVE_REPO_DIR'))
+    hosted_media = is_hosted_media(media)
 
     def progress(message):
         print(('    · ' if offline and not hosted_media else 'Mytel addons: ') + message, flush=True)
@@ -776,7 +788,7 @@ def install(bundle, backup_root, requested=None, media=None, public_url=None, ch
     # Node and CPU VAD. Its doctor and source-state checks are mandatory.
     cache = Path('/var/lib/mytelpbx-native-addons/myteldesk')
     progress('Installing MytelDesk and CPU voice analysis')
-    desk.install(pin, cache, public_url, launcher_source=bundle / 'modules/mytellpbxopdesk', media=media)
+    install_desk(desk, pin, cache, public_url, bundle, media, hosted_media)
     state['phase'] = 'desk-ready-ownership-hook-pending'
     receipt.write_text(json.dumps(state, indent=2), encoding='utf-8')
     if offline and not hosted_media:

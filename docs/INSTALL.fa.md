@@ -1,10 +1,11 @@
 # نصب MytelPBX ۷٫۷٫۰ بازبینی ۹
 
-بازبینی ۹ با برچسب `v7.7.0-r9.5` نصاب آنلاین انگلیسی و پنل فارسی را ارائه می‌کند و
+بازبینی ۹ با برچسب `v7.7.0-r9.6` نصاب آنلاین انگلیسی و پنل فارسی را ارائه می‌کند و
 **MytelDesk 1.3.0** را نصب می‌کند (تلفن مرورگری که بدون تنظیم دستی کار می‌کند).
 [گزارش بازبینی ۳](releases/7.7.0/revision-3.md) آزمون نصب نسخهٔ پیشین را پوشش می‌دهد و
 [گزارش بازبینی ۹٫۳](releases/7.7.0/revision-9-3.md) و [گزارش بازبینی ۹٫۴](releases/7.7.0/revision-9-4.md)
-و [گزارش بازبینی ۹٫۵](releases/7.7.0/revision-9-5.md) تغییر میز کار را ثبت می‌کنند.
+و [گزارش بازبینی ۹٫۵](releases/7.7.0/revision-9-5.md) تغییر میز کار را ثبت می‌کنند و
+[گزارش بازبینی ۹٫۶](releases/7.7.0/revision-9-6.md) اصلاح نصب آنلاین را ثبت می‌کند.
 در MytelDesk 1.3.0 هر داخلی با گذرواژهٔ خودِ داخلی وارد می‌شود؛ برای داخلی‌های رابط
 قدیمی سیپ (chan_sip) یک «نقطهٔ همراه» ساخته می‌شود تا تماس مرورگر به آن‌ها برسد؛ نصاب
 کانال وب‌سوکت سیپ را در جایی که chan_sip آن را گرفته بود به PJSIP می‌سپارد و از
@@ -17,7 +18,7 @@
 تعاملی کنسول یا SSH و اینترنت استفاده کنید. برای نصب نسخهٔ منتشرشده اجرا کنید:
 
 ```bash
-curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.5/install-mytellpbx.sh && bash install-mytellpbx.sh
+curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.6/install-mytellpbx.sh && bash install-mytellpbx.sh
 ```
 
 فایل ابتدا دریافت و سپس با Bash اجرا می‌شود تا ترمینال برای پنجره‌های بومی
