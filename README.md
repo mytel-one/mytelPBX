@@ -334,7 +334,7 @@ curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/release
 1. گذرواژهٔ **root** پایگاه‌داده
 2. گذرواژهٔ **admin** پنل وب
 
-هنگام تایپ، گذرواژه‌ها دیده می‌شوند. حروف و ارقام ASCII و نویسه‌های `.` `@` `=` `_` `!` `-` پذیرفته می‌شوند. اگر تأیید با گذرواژه یکی نباشد، نصاب دوباره می‌پرسد.
+هنگام تایپ، گذرواژه‌ها دیده می‌شوند. حروف و ارقام ASCII و نویسه‌های <span dir="ltr">`. @ = _ ! -`</span> پذیرفته می‌شوند. اگر تأیید با گذرواژه یکی نباشد، نصاب دوباره می‌پرسد.
 
 > **برای پنهان‌کردن گذرواژه‌ها هنگام تایپ** اسکریپت را این‌گونه اجرا کنید:
 
@@ -732,7 +732,7 @@ The installer asks for two passwords and a confirmation of each:
 1. The **root** password of the database
 2. The **admin** password of the web panel
 
-Passwords are visible while you type them. ASCII letters and digits and the characters `.` `@` `=` `_` `!` `-` are accepted. If the confirmation differs, the installer asks again.
+Passwords are visible while you type them. ASCII letters and digits and the characters `. @ = _ ! -` are accepted. If the confirmation differs, the installer asks again.
 
 > **To hide the passwords while typing**, run the script like this:
 
