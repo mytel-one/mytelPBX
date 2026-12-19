@@ -12,7 +12,7 @@
 [![UI checks](https://img.shields.io/github/actions/workflow/status/mytel-one/mytelPBX/ui-checks.yml?style=for-the-badge&label=UI%20checks&labelColor=%23061331&color=%23168bff)](https://github.com/mytel-one/mytelPBX/actions/workflows/ui-checks.yml)
 [![License](https://img.shields.io/badge/license-GPL--2.0-0a67ff?style=for-the-badge&labelColor=%23061331)](LICENSE)
 
-[![Asterisk](https://img.shields.io/badge/Asterisk-20.12-ff9800?style=flat-square&labelColor=%23061331&link=https%3A%2F%2Fgithub.com%2Fmytel-one%2FmytelPBX%2Freleases%2Ftag%2Fv7.7.0-r9.6)](https://github.com/mytel-one/mytelPBX/releases/tag/v7.7.0-r9.6)
+[![Asterisk](https://img.shields.io/badge/Asterisk-20.12-ff9800?style=flat-square&labelColor=%23061331&link=https%3A%2F%2Fgithub.com%2Fmytel-one%2FmytelPBX%2Freleases%2Ftag%2Fv7.7.0-r9.7)](https://github.com/mytel-one/mytelPBX/releases/tag/v7.7.0-r9.7)
 [![Rocky Linux](https://img.shields.io/badge/Rocky%20Linux-8.10-83c7ff?style=flat-square&labelColor=%23061331&link=https%3A%2F%2Frockylinux.org%2F)](https://rockylinux.org/)
 [![MytelDesk](https://img.shields.io/badge/MytelDesk-1.3.0-ff9800?style=flat-square&labelColor=%23061331&link=https%3A%2F%2Fgithub.com%2Fmytel-one%2FMytelDesk)](https://github.com/mytel-one/MytelDesk)
 [![mytel.one](https://img.shields.io/badge/mytel.one-0a67ff?style=flat-square&labelColor=%23061331&link=https%3A%2F%2Fmytel.one)](https://mytel.one)
@@ -322,7 +322,7 @@
 <div dir="ltr">
 
 ```bash
-curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.6/install-mytellpbx.sh && bash install-mytellpbx.sh
+curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.7/install-mytellpbx.sh && bash install-mytellpbx.sh
 ```
 
 </div>
@@ -722,7 +722,7 @@ Install Rocky Linux 8.10 Minimal and make sure the server reaches the Internet. 
 ### Step 2: run the installer
 
 ```bash
-curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.6/install-mytellpbx.sh && bash install-mytellpbx.sh
+curl -fsSL -o install-mytellpbx.sh https://github.com/mytel-one/mytelPBX/releases/download/v7.7.0-r9.7/install-mytellpbx.sh && bash install-mytellpbx.sh
 ```
 
 The script is downloaded to a file first and then run. The bundle is checked before the native installer starts.
