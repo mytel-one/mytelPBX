@@ -25,6 +25,13 @@ class NativeFunctionFailureTests(unittest.TestCase):
         self.definitions = self.definitions.replace('/usr/sbin/amportal', 'amportal_fixture')
         self.definitions = self.definitions.replace('/etc/asterisk/modules_additional.conf',
                                                     '${MYTEL_NATIVE_WORK}/modules.conf')
+        # The post-install function checks whether RPM configuration already
+        # exists. Point these checks at the fixture, never the test host's PBX.
+        self.definitions = self.definitions.replace('/etc/asterisk',
+                                                    '${MYTEL_NATIVE_WORK}/asterisk')
+        self.definitions = self.definitions.replace('/etc/amportal.conf',
+                                                    '${MYTEL_NATIVE_WORK}/amportal.conf')
+        (self.base / 'asterisk').mkdir()
         self.definitions = self.definitions.replace('/etc/redhat-release',
                                                     (self.base / 'redhat-release').as_posix())
         self.definitions = self.definitions.replace('/etc/dnf/dnf.conf',
@@ -188,10 +195,16 @@ mytel_native_step install_product_packages
         for failing in ('enable-mariadb', 'start-mariadb', 'set-root-pass', 'enable-httpd',
                         'clear-root-pass', 'mv', 'amportal'):
             with self.subTest(command=failing):
+                native = self.base / 'asterisk'
+                destination = native / 'extensions_custom.conf'
+                if destination.exists():
+                    destination.unlink()
+                (native / 'extensions_custom.conf.sample').write_text('[fixture]\n')
+                (self.base / 'amportal.conf').write_text('# fixture\n')
                 result = self.shell('FAIL=' + shlex.quote(failing) + '''
 systemctl(){ case "$1 $2" in 'enable mariadb.service') key=enable-mariadb;; 'start mariadb') key=start-mariadb;; 'enable httpd') key=enable-httpd;; *) key=other;; esac; [ "$FAIL" != "$key" ]; }
 mysql(){ if [[ "$1" = -p* ]]; then key=clear-root-pass; else key=set-root-pass; fi; [ "$FAIL" != "$key" ]; }
-mv(){ [ "$FAIL" != mv ]; }
+mv(){ [ "$FAIL" != mv ] && command mv "$@"; }
 amportal_fixture(){ [ "$FAIL" != amportal ]; }
 setenforce(){ :; }; sed(){ :; }; cp(){ :; }; firewall-cmd(){ :; }; rm(){ :; }; mkdir(){ :; }
 mytel_native_step post_install
