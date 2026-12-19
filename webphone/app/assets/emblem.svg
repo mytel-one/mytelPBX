@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">MytelPBX</title>
+  <desc id="desc">Phone and signal emblem. Mytel.one. Approved concept 01: flat blue and orange ring, white handset and compact signal waves. Wordmark outlines use bundled Inter, Copyright 2016 The Inter Project Authors, SIL Open Font License 1.1.</desc>
+  <g transform="scale(.5)"><g id="phone-and-signal" fill="none" stroke-linecap="round">
+    <circle cx="64" cy="64" r="40" fill="#061331" stroke="#00AEEF" stroke-width="8"/>
+    <path d="M84 29.359 A40 40 0 0 1 76.381 102.035" stroke="#FF9800" stroke-width="8"/>
+    <path d="M3.5 58v12 M12.5 50v28" stroke="#00AEEF" stroke-width="7"/>
+    <path d="M115.5 50v28 M124.5 58v12" stroke="#FF9800" stroke-width="7"/>
+    <path fill="#FFFFFF" d="M44 35 C40 36 38 39 38 43 C38 66 57 88 81 90 C85 90 88 88 89 84 L90 74 C90.3 71 88.5 69 85.5 68.3 L76 66 C73 65.4 71 66 69.5 68 L65 73 C57 69.4 51.2 63.2 47.7 55 L52.5 51 C55 49 55.6 47 54.7 44 L52 36.4 C51 33.6 49 33.3 46 34 Z"/>
+  </g></g>
+</svg>

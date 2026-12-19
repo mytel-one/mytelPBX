@@ -50,6 +50,16 @@ class InstallerBundleTests(unittest.TestCase):
         result,archive,prefix=self.build();self.assertEqual(result.returncode,0,result.stdout)
         with tarfile.open(archive) as tar:self.assertNotIn(prefix+'theme/.env',tar.getnames())
 
+    def test_webphone_assets_and_licenses_are_bundled(self):
+        result, archive, prefix = self.build()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        with tarfile.open(archive) as tar:
+            for source in sorted((REPO / 'webphone/app').rglob('*')):
+                if source.is_file():
+                    name = source.relative_to(REPO).as_posix()
+                    with self.subTest(name=name):
+                        self.assertEqual(tar.extractfile(prefix + name).read(), source.read_bytes())
+
     def test_dirty_tracked_source_is_rejected_before_bundle_output(self):
         with (self.root/'theme/css/workspace.css').open('ab') as out:out.write(b'\n/* unreviewed change */\n')
         result,archive,_=self.build()

@@ -108,6 +108,15 @@ copy_path "admin-fixes/fix-apply-config.py"
 copy_path "THIRD_PARTY_NOTICES.md"
 copy_path "LICENSE"
 copy_path "theme/THIRD-PARTY-LICENSES.txt"
+copy_path "webphone/app/index.html"
+copy_path "webphone/app/phone.css"
+copy_path "webphone/app/phone.js"
+copy_path "webphone/app/theme.js"
+copy_path "webphone/app/assets/emblem.svg"
+copy_path "webphone/app/assets/fonts/Vazirmatn-var.woff2"
+copy_path "webphone/app/assets/fonts/OFL.txt"
+copy_path "webphone/app/vendor/jssip.min.js"
+copy_path "webphone/app/vendor/JsSIP-LICENSE.txt"
 
 # Theme inputs come from reviewed tracked source, never ignored local secrets,
 # screenshots, cache files or unrelated operator material in the worktree.

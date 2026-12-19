@@ -1,0 +1,268 @@
+/* Mytel WebPhone — local brand assets and product controls. */
+@font-face {
+  font-family: Vazirmatn;
+  src: url('assets/fonts/Vazirmatn-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #eef3f9;
+  --surface: #fff;
+  --surface-soft: #f6f8fc;
+  --text: #152943;
+  --muted: #52657e;
+  --border: #d5dfeb;
+  --control: #bac9dc;
+  --brand: #123256;
+  --accent: #ffad43;
+  --primary: #2059ad;
+  --primary-strong: #174687;
+  --primary-tint: #e4effe;
+  --success: #157146;
+  --success-tint: #e6f4ec;
+  --danger: #b02b3c;
+  --danger-tint: #fcecef;
+  --warning: #8d560c;
+  --warning-tint: #fff3dd;
+  --focus: #2f7be5;
+  --shadow: 0 16px 48px rgba(26, 49, 81, .08);
+}
+
+:root[data-mt-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1627;
+  --surface: #14243a;
+  --surface-soft: #192d46;
+  --text: #f0f5ff;
+  --muted: #b2c5dc;
+  --border: #2c415e;
+  --control: #466382;
+  --primary: #386ec1;
+  --primary-strong: #477fce;
+  --primary-tint: #223e62;
+  --success: #1b8253;
+  --success-tint: #193e35;
+  --danger: #bc3b4c;
+  --danger-tint: #492c3a;
+  --warning: #ffcb81;
+  --warning-tint: #45382c;
+  --focus: #91c7ff;
+  --shadow: 0 18px 54px rgba(0, 0, 0, .19);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.8 Vazirmatn, Tahoma, 'Segoe UI', sans-serif;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(20px, env(safe-area-inset-bottom));
+}
+
+.hidden { display: none !important; }
+.mt-shell { margin: 0 auto; width: 100%; max-width: 944px; }
+body:has(#phoneUI.hidden) {
+  display: grid;
+  align-items: center;
+}
+body:has(#phoneUI.hidden) .mt-shell { max-width: 548px; }
+button, input, select { font: inherit; min-width: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .58; }
+button:not(:disabled), a, input, select { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.mt-header {
+  background: #102845;
+  color: #f5f9ff;
+  border-top: 3px solid var(--accent);
+  border-radius: 18px;
+  margin-bottom: 20px;
+  padding: 15px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: var(--shadow);
+}
+.mt-brand, .brand-link, .mt-header-right { display: flex; align-items: center; gap: 12px; }
+.mt-brand { min-width: 0; }
+.brand-link { border-radius: 7px; }
+.mt-emblem { width: 54px; height: 54px; flex: none; }
+.mt-brand-text { display: flex; flex-direction: column; line-height: 1.4; white-space: nowrap; }
+.mt-brand-text strong { font-size: 22px; font-weight: 800; }
+.mt-brand-text small { margin-top: 3px; color: #b8cce5; font: 500 13px/1.5 Vazirmatn, sans-serif; }
+.mt-header-right { gap: 8px; flex-wrap: wrap; }
+.mt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  background: #193653;
+  color: #e0ebf7;
+  border: 1px solid #4d647c;
+  padding: 5px 11px;
+  font-size: 12px;
+  line-height: 1.7;
+  border-radius: 100px;
+}
+.dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #ff8e98; flex: none; }
+.mt-badge.on { border-color: #4e9c79; color: #a6f0cb; }
+.mt-badge.on .dot { background: #91e0b0; }
+.mt-badge.trying { color: #ffe0a7; border-color: #b48b4e; }
+.mt-badge.trying .dot { background: #fabb56; }
+.mt-header .mt-btn.ghost, .mt-phone-theme-toggle {
+  color: #edf4ff;
+  background: #193653;
+  border: 1px solid #516a87;
+}
+.mt-header .mt-btn.ghost:hover, .mt-phone-theme-toggle:hover { background: #284964; border-color: #8bb7e7; }
+.mt-header button:focus-visible, .mt-header a:focus-visible { outline-color: #91c7ff; }
+.mt-phone-theme-toggle { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; padding: 0; }
+.mt-phone-theme-toggle svg { width: 21px; height: 21px; }
+
+.mt-card { min-width: 0; padding: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); }
+.section-heading { margin-bottom: 24px; }
+.section-heading h1 { margin: 0 0 6px; font-size: 25px; line-height: 1.4; font-weight: 800; }
+.section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+.login { padding: 32px; }
+.login label { display: block; margin: 0 0 17px; font-weight: 650; font-size: 14px; }
+.login input, #dialInput, .mt-select {
+  height: 52px;
+  padding: 0 14px;
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--control);
+  border-radius: 10px;
+  outline: none;
+}
+.login input { display: block; width: 100%; margin-top: 6px; text-align: left; font-size: 17px; }
+input::placeholder { color: var(--muted); opacity: .83; }
+.login input:focus, #dialInput:focus, .mt-select:focus { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 2px; }
+.login-note { border-top: 1px solid var(--border); margin: 22px 0 0; padding-top: 18px; font-size: 12.5px; color: var(--muted); }
+.err, .mt-notice { margin: 0 0 14px; padding: 12px; border-radius: 10px; background: var(--danger-tint); border-inline-start: 3px solid #b83b4a; font-size: 13.5px; overflow-wrap: anywhere; }
+.mt-notice { margin: 14px 0 0; border-color: var(--warning); background: var(--warning-tint); color: var(--warning); }
+
+.mt-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+  transition: background-color .15s, border-color .15s;
+}
+.mt-btn.primary { color: #fff; background: var(--primary); }
+.mt-btn.primary:not(:disabled):hover { background: var(--primary-strong); }
+.mt-btn.success { color: #fff; background: var(--success); }
+.mt-btn.success:not(:disabled):hover { filter: brightness(1.10); }
+.mt-btn.danger { color: #fff; background: var(--danger); }
+.mt-btn.danger:not(:disabled):hover { filter: brightness(1.09); }
+.mt-btn.ghost { color: var(--text); border-color: var(--control); background: var(--surface-soft); }
+.mt-btn.ghost:not(:disabled):hover { border-color: var(--focus); background: var(--primary-tint); }
+.mt-btn.small { font-size: 12px; padding: 7px 11px; }
+.mt-btn.wide { width: 100%; min-height: 50px; }
+.mt-btn.icon { width: 52px; flex: none; padding: 12px; }
+.ico { width: 21px; height: 21px; fill: currentColor; }
+.stroke-icon { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+
+.mt-phone { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); align-items: start; gap: 20px; }
+.phone-side { display: grid; gap: 20px; min-width: 0; }
+.dial-heading { margin-bottom: 16px; }
+.call-line { display: flex; margin-bottom: 16px; gap: 9px; }
+#dialInput { flex: 1; height: 54px; text-align: left; font-size: 23px; font-variant-numeric: tabular-nums; }
+#dialInput::placeholder { direction: rtl; text-align: right; font-size: 13px; }
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pad button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 67px;
+  padding: 8px 5px 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 14px;
+  font: 600 25px/1.3 Vazirmatn, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.pad button span { font: 600 10px/1.5 'Segoe UI', sans-serif; letter-spacing: .08em; color: var(--muted); min-height: 15px; }
+.pad button:hover, .pad button:active { border-color: var(--focus); background: var(--primary-tint); }
+.call-button { margin-top: 16px; font-size: 16px; }
+
+.call { border-top: 4px solid var(--focus); text-align: center; }
+.call-head { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.call-head b { font-size: 19px; overflow-wrap: anywhere; }
+.call-head .dir { color: var(--text); background: var(--primary-tint); font-size: 12px; line-height: 1.5; font-weight: 700; padding: 5px 10px; border-radius: 100px; }
+.timer { font-size: 38px; line-height: 1.5; font-weight: 750; font-variant-numeric: tabular-nums; }
+.state { color: var(--muted); margin-bottom: 18px; font-size: 14px; }
+.call-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.call-actions .mt-btn { flex: 1 1 auto; }
+#btnMute.active, #btnHold.active { background: var(--warning-tint); color: var(--warning); border-color: var(--warning); }
+.incoming { border: 1px solid var(--focus); border-radius: 12px; margin-top: 15px; padding: 15px; background: var(--primary-tint); font-size: 14px; overflow-wrap: anywhere; }
+.incoming > div { display: flex; gap: 8px; margin-top: 10px; }
+.incoming button { flex: 1; }
+.call:has(.incoming:not(.hidden)) .call-actions { display: none; }
+.call:has(.incoming:not(.hidden)) .call-head, .call:has(.incoming:not(.hidden)) .timer { display: none; }
+
+.hist-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.hist-head h2 { margin: 0; font-size: 18px; font-weight: 750; }
+#histCount { color: var(--muted); font-size: 12px; font-weight: 500; }
+.hist-controls { display: flex; gap: 7px; flex-wrap: wrap; }
+.hist ul { margin: 0; padding: 0; list-style: none; max-height: 19rem; overflow: auto; }
+.hist li { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 8px 3px; gap: 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.hist li:last-child { border-bottom: 0; }
+.hist li b { direction: ltr; unicode-bidi: isolate; min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+.hist li span { color: var(--muted); text-align: left; }
+.hist li.empty { padding: 27px 12px; justify-content: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; background: var(--surface-soft); text-align: center; }
+.settings-row { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.sel-label { display: flex; flex-direction: column; gap: 7px; color: var(--text); font-size: 13px; font-weight: 650; }
+.mt-select { width: 100%; height: 44px; font-size: 14px; font-weight: 500; }
+.mt-foot { grid-column: 1 / -1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 1px 4px; color: var(--muted); font-size: 12px; }
+.mt-foot span { overflow-wrap: anywhere; }
+#verInfo { font-variant-numeric: tabular-nums; }
+#remoteAudio { display: none; }
+
+@media (max-width: 720px) {
+  body { padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+  .mt-shell { max-width: 460px; }
+  .mt-phone { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  /* When a call arrives on a small screen, the answer and call controls are above the keypad. */
+  .mt-phone:has(#callPanel:not(.hidden)) .phone-side { display: contents; }
+  .mt-phone:has(#callPanel:not(.hidden)) #callPanel { grid-row: 1; }
+  .mt-phone:has(#callPanel:not(.hidden)) .dialer { grid-row: 2; }
+  .phone-side { gap: 14px; }
+  .mt-card { padding: 20px; }
+  .mt-header { padding: 12px 15px; margin-bottom: 14px; gap: 12px; }
+  .mt-emblem { width: 44px; height: 44px; }
+  .mt-brand-text strong { font-size: 18px; }
+  .mt-header-right { gap: 6px; }
+  .mt-brand, .brand-link { gap: 8px; }
+  .pad button { min-height: 57px; border-radius: 12px; }
+  .pad { gap: 8px; }
+  .section-heading { margin-bottom: 16px; }
+  .section-heading h1 { font-size: 22px; }
+}
+@media (max-width: 445px) {
+  .mt-header { flex-wrap: wrap; }
+  .mt-header-right { width: 100%; }
+  .mt-header .mt-phone-theme-toggle { margin-inline-start: auto; }
+  .mt-card { padding: 18px; }
+  #dialInput { font-size: 20px; }
+  .mt-foot { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

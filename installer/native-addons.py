@@ -447,6 +447,9 @@ def prepare_files(bundle, root, staging):
     copy_assets(bundle / 'theme', staged_web / 'themes/mytel')
     copy_assets(bundle / 'installer/payload/admin/assets/mytel', staged_web / 'admin/assets/mytel')
     copy_assets(bundle / 'theme/images/admin', staged_web / 'admin/images')
+    # Ship the standalone WebRTC application through the same verified
+    # staging and rollback transaction as the panel. Both installers use it.
+    copy_assets(bundle / 'webphone/app', staged_web / 'Phone')
     lang = staged_web / 'lang/fa.lang'
     lang.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(str(regular(bundle / 'installer/payload/lang/fa.lang')), str(lang))

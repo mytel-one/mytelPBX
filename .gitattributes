@@ -12,3 +12,7 @@ installer/vendor-native/issabel5-netinstall.sh -whitespace
 installer/vendor-native/mytelpbx-netinstall.sh -whitespace
 tests/fixtures/vendor-native/* -whitespace
 tests/fixtures/vendor-iso/* -whitespace
+
+# Preserve the original vendored dependency and its notices byte-for-byte.
+webphone/app/vendor/jssip.min.js -text -whitespace
+webphone/app/assets/fonts/OFL.txt -text -whitespace

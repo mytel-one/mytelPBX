@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self' wss: ws:; img-src 'self' data:; font-src 'self'">
+  <title>تلفن تحت وب مایتل | Mytel WebPhone</title>
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg?v=8">
+  <script src="theme.js?v=8"></script>
+  <link rel="stylesheet" href="phone.css?v=8">
+  <script src="vendor/jssip.min.js"></script>
+</head>
+<body>
+  <div class="mt-shell">
+    <header class="mt-header">
+      <div class="mt-brand">
+        <a href="https://mytel.one" target="_blank" rel="noopener noreferrer" class="brand-link" aria-label="وب‌سایت مایتل">
+          <img src="assets/emblem.svg?v=8" alt="" class="mt-emblem" width="54" height="54">
+          <span class="mt-brand-text">
+            <strong>تلفن مایتل</strong>
+            <small dir="ltr">mytel.one</small>
+          </span>
+        </a>
+      </div>
+      <div class="mt-header-right">
+        <span id="regBadge" class="mt-badge off" role="status" aria-live="polite" title="وضعیت اتصال داخلی">
+          <i class="dot" aria-hidden="true"></i><span id="regText">قطع</span>
+        </span>
+        <button id="btnLogout" class="mt-btn ghost small" type="button" title="خروج و حذف اطلاعات ورود از مرورگر">خروج</button>
+      </div>
+    </header>
+
+    <section id="loginCard" class="mt-card login hidden" aria-labelledby="loginTitle">
+      <div class="section-heading">
+        <h1 id="loginTitle">ورود به داخلی</h1>
+        <p>با شماره داخلی و رمز SIP مرکز تلفن خود وارد شوید.</p>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <label for="inExt">شماره داخلی
+          <input id="inExt" name="ext" type="text" dir="ltr" inputmode="numeric" pattern="[0-9]{1,6}"
+                 placeholder="101" required maxlength="6" autocomplete="off" title="شماره داخلی ۱ تا ۶ رقمی" />
+        </label>
+        <label for="inSecret">رمز SIP
+          <input id="inSecret" name="secret" type="password" dir="ltr" placeholder="••••••••" required autocomplete="off" />
+        </label>
+        <p id="loginErr" class="err hidden" role="alert"></p>
+        <button id="btnConnect" class="mt-btn primary wide" type="submit">اتصال به مرکز تلفن</button>
+      </form>
+      <div id="certHelp" class="mt-notice hidden" role="status">اعتبار گواهی HTTPS این نشانی مایتل را در مرورگر بررسی کنید و دوباره تلاش کنید.</div>
+      <p class="login-note">در اولین ورود، اجازه دسترسی به میکروفون را تأیید کنید. اطلاعات ورود پس از اتصال موفق در همین مرورگر ذخیره می‌شود. برای حذف آن، خروج را بزنید.</p>
+    </section>
+
+    <main id="phoneUI" class="mt-phone hidden">
+      <section class="mt-card dialer" aria-labelledby="dialTitle">
+        <div class="section-heading dial-heading">
+          <h1 id="dialTitle">شماره‌گیر</h1>
+          <p>شماره مقصد یا داخلی را وارد کنید.</p>
+        </div>
+        <div class="call-line">
+          <input id="dialInput" type="text" dir="ltr" inputmode="tel" aria-label="شماره مقصد یا داخلی"
+                 placeholder="شماره یا داخلی" autocomplete="off" spellcheck="false">
+          <button id="btnErase" class="mt-btn icon ghost" type="button" aria-label="حذف آخرین رقم" title="حذف آخرین رقم">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke-icon"><path d="m3 12 6-7h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9L3 12zM12 9l6 6m0-6-6 6"/></svg>
+          </button>
+        </div>
+        <div id="dialPad" class="pad" dir="ltr" role="group" aria-label="صفحه کلید شماره‌گیری">
+          <button type="button" data-d="1">1<span>·</span></button><button type="button" data-d="2">2<span>ABC</span></button><button type="button" data-d="3">3<span>DEF</span></button>
+          <button type="button" data-d="4">4<span>GHI</span></button><button type="button" data-d="5">5<span>JKL</span></button><button type="button" data-d="6">6<span>MNO</span></button>
+          <button type="button" data-d="7">7<span>PQRS</span></button><button type="button" data-d="8">8<span>TUV</span></button><button type="button" data-d="9">9<span>WXYZ</span></button>
+          <button type="button" data-d="*">*<span> </span></button><button type="button" data-d="0">0<span> </span></button><button type="button" data-d="#">#<span> </span></button>
+        </div>
+        <button id="btnCall" class="mt-btn success wide call-button" type="button">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          برقراری تماس
+        </button>
+      </section>
+
+      <div class="phone-side">
+        <section id="callPanel" class="mt-card call hidden" aria-label="تماس جاری">
+          <div class="call-head">
+            <span id="callDir" class="dir"></span>
+            <b id="callPeer" dir="auto"></b>
+          </div>
+          <div id="callTimer" class="timer" dir="ltr" aria-label="مدت تماس">00:00</div>
+          <div id="callState" class="state" role="status" aria-live="polite"></div>
+          <div class="call-actions">
+            <button id="btnMute" class="mt-btn ghost" type="button" aria-pressed="false">بی‌صدا</button>
+            <button id="btnHold" class="mt-btn ghost" type="button" aria-pressed="false">انتظار</button>
+            <button id="btnHang" class="mt-btn danger" type="button">قطع تماس</button>
+          </div>
+          <div id="incomingBar" class="incoming hidden">
+            <span>تماس ورودی از <b id="incPeer" dir="auto"></b></span>
+            <div>
+              <button id="btnAccept" class="mt-btn success" type="button">پاسخ</button>
+              <button id="btnReject" class="mt-btn danger" type="button">رد تماس</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-card history-card" aria-labelledby="historyTitle">
+          <div class="hist-head">
+            <h2 id="historyTitle">تماس‌های اخیر <span id="histCount"></span></h2>
+            <div class="hist-controls">
+              <button id="btnHistory" class="mt-btn ghost small" type="button" aria-controls="histPanel" aria-expanded="true">پنهان</button>
+              <button id="btnClearHist" class="mt-btn ghost small" type="button" title="پاک کردن تاریخچه این مرورگر">پاک کردن</button>
+            </div>
+          </div>
+          <div id="histPanel" class="hist"><ul id="histList"></ul></div>
+          <div class="settings-row">
+            <label class="sel-label" for="micSelect">میکروفون
+              <select id="micSelect" class="mt-select"><option value="">پیش‌فرض سیستم</option></select>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <audio id="remoteAudio" autoplay playsinline></audio>
+      <footer class="mt-foot">
+        <span>برای تماس اضطراری از تلفن دیگر استفاده کنید.</span>
+        <span id="uaInfo" dir="ltr"></span>
+        <span id="verInfo" dir="ltr"></span>
+      </footer>
+    </main>
+  </div>
+  <script src="phone.js?v=8"></script>
+</body>
+</html>

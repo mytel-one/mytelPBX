@@ -6,6 +6,8 @@
 
 **Persian-first IP PBX and contact center on your own server**
 
+[راهنمای تلفن تحت وب مای‌تل و تصاویر دسکتاپ و موبایل](docs/WEBPHONE.fa.md)
+
 [![Release](https://img.shields.io/github/v/release/mytel-one/mytelPBX?style=for-the-badge&labelColor=%23061331&color=%230a67ff)](https://github.com/mytel-one/mytelPBX/releases/latest)
 [![UI checks](https://img.shields.io/github/actions/workflow/status/mytel-one/mytelPBX/ui-checks.yml?style=for-the-badge&label=UI%20checks&labelColor=%23061331&color=%23168bff)](https://github.com/mytel-one/mytelPBX/actions/workflows/ui-checks.yml)
 [![License](https://img.shields.io/badge/license-GPL--2.0-0a67ff?style=for-the-badge&labelColor=%23061331)](LICENSE)

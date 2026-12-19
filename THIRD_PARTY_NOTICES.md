@@ -40,6 +40,13 @@ are preserved verbatim.
   dependencies are supplied by that separate release/runtime, not relicensed by
   the PBX theme. See [the VAD notices](https://github.com/mytel-one/MytelDesk/blob/main/docs/vad-third-party.md).
 
+## Standalone WebPhone
+
+The standalone Mytel WebPhone includes JsSIP 3.10.1 (MIT) and the
+Vazirmatn typeface (SIL OFL 1.1), served locally from the application.
+See [JsSIP](webphone/app/vendor/JsSIP-LICENSE.txt) and
+[Vazirmatn](webphone/app/assets/fonts/OFL.txt) for their notices.
+
 ## Optional Asternic report integration
 
 - **Asternic CDR Reports Open Source 1.6.6** is a separately installed GPLv3
